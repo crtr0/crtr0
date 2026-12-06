@@ -54,6 +54,7 @@ At Twilio, I learned about the importance and value of storytelling. Giving deve
 - [Filesystems are the new primitive for AI agents](https://blog.box.com/filesystems-are-new-primitive-ai-agents)
 - [Box CLI: the content CLI for developers and agents](https://blog.box.com/box-cli-content-cli-developers-and-agents)
 - [Langflow Launch Week Wrap Up](https://www.langflow.org/blog/langflow-launch-week-wrap-up/)
+- [DataStax Acquires Langflow to Accelerate Generative AI Development](https://web.archive.org/web/20240719183454/datastax.com/blog/datastax-acquires-langflow-to-accelerate-generative-ai-app-development) (archived)
 - [Opening up Generative AI](https://www.techradar.com/pro/opening-up-generative-ai) (TechRadar)
 - [Introducing Twilio Functions — Public Beta Now Open](https://www.twilio.com/blog/2017/05/introducing-twilio-functions.html)
 - [Why Hiring is Broken](https://medium.com/@carter.rabasa/the-last-inefficient-market-7d1d947e6360)

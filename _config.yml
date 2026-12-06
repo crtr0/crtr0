@@ -3,6 +3,7 @@
 title: Carter Rabasa
 description: Builder, developer relations leader, community organizer and angel investor based in Seattle.
 github_username: crtr0
+url: https://carter.rabasa.com
 
 markdown: kramdown
 kramdown:
@@ -12,12 +13,26 @@ plugins:
   - jekyll-readme-index
   - jekyll-optional-front-matter
   - jekyll-relative-links
+  - jekyll-feed
+
+# Same address as the old blog's feed
+feed:
+  path: rss.xml
+
+# Old blog posts keep the URLs they had on the previous site:
+# _posts/2012-07-17-how-to-balance-hustling-and-family.md -> /2012/07/17/how-to-balance-hustling-and-family/
+permalink: /:year/:month/:day/:title/
 
 defaults:
   - scope:
       path: ""
     values:
       layout: default
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 
 exclude:
   - .github

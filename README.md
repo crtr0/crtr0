@@ -54,7 +54,7 @@ At Twilio, I learned about the importance and value of storytelling. Giving deve
 - [Filesystems are the new primitive for AI agents](https://blog.box.com/filesystems-are-new-primitive-ai-agents)
 - [Box CLI: the content CLI for developers and agents](https://blog.box.com/box-cli-content-cli-developers-and-agents)
 - [Langflow Launch Week Wrap Up](https://www.langflow.org/blog/langflow-launch-week-wrap-up/)
-- [DataStax Acquires Langflow to Accelerate Generative AI Development](https://web.archive.org/web/20240719183454/datastax.com/blog/datastax-acquires-langflow-to-accelerate-generative-ai-app-development) (archived)
+- [DataStax Acquires Langflow to Accelerate Generative AI Development](https://carter.rabasa.com/writing/datastax-acquires-langflow.html) (DataStax)
 - [Opening up Generative AI](https://www.techradar.com/pro/opening-up-generative-ai) (TechRadar)
 - [Introducing Twilio Functions — Public Beta Now Open](https://www.twilio.com/blog/2017/05/introducing-twilio-functions.html)
 - [Why Hiring is Broken](https://medium.com/@carter.rabasa/the-last-inefficient-market-7d1d947e6360)
@@ -68,6 +68,7 @@ At Twilio, I learned about the importance and value of storytelling. Giving deve
 - Integrating Twilio With Your Rails 4 App ([Part 1](https://www.twilio.com/blog/2014/02/twilio-on-rails-integrating-twilio-with-your-rails-4-app.html), [Part 2](https://www.twilio.com/blog/2014/10/twilio-on-rails-part-2-rails-4-app-sending-sms-mms.html), [Part 3](https://www.twilio.com/blog/2015/01/twilio-on-rails-part-3-adding-contextual-voip-using-webrtc-to-your-rails-4-app.html))
 - Building a real-time SMS voting app using NodeJS, Socket.io and CouchDB ([Part 1](http://www.twilio.com/blog/2012/09/building-a-real-time-sms-voting-app-part-1-node-js-couchdb.html), [Part 2](http://www.twilio.com/blog/2012/12/building-a-real-time-sms-voting-app-part-2-socket-io-and-highcharts-js.html), [Part 3](http://www.twilio.com/blog/2013/01/building-a-real-time-sms-voting-app-part-3-scaling-node-js-and-couchdb.html), [Part 4](https://www.twilio.com/blog/2013/08/votr-part-4-angularjs-and-authentication-with-couchdb.html), [Part 5](https://www.twilio.com/blog/2013/12/votr-part-5-angularjs-crud-restful-apis.html))
 - [Work/Life Balance as a Developer Evangelist](https://carter.rabasa.com/2012/07/17/how-to-balance-hustling-and-family)
+- [More from my personal blog (2012–2017)](https://carter.rabasa.com/archive/)
 
 ## Talks
 

@@ -6,7 +6,19 @@
     <title>{{ page.title }} · {{ site.title }}</title>
     <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 }}">
     <meta name="author" content="{{ site.title }}">
+    {%- assign desc = page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ desc }}">
+    <meta property="og:image" content="{{ site.url }}/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ site.title }}: {{ site.description }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@{{ site.github_username }}">
     {%- if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
     <meta name="theme-color" content="#f5faf8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0b1238" media="(prefers-color-scheme: dark)">

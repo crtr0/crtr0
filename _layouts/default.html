@@ -3,7 +3,8 @@
   README at each <h2>: the <h1> plus the first <h2> section ("tl;dr") become
   the intro card, and every later <h2> becomes a card in a bento grid.
   Cards with long lists span two columns; a section whose title mentions
-  "reach" or "contact" renders its links as buttons.
+  "reach" or "contact" renders its links as buttons. A section shows an
+  illustration when assets/art/<section-id>.svg exists.
 {%- endcomment -%}
 {%- assign parts = content | split: '<h2' -%}
 {%- assign h1_text = parts[0] | split: '</h1>' | first | split: '>' | last | strip -%}
@@ -20,12 +21,12 @@
     <meta property="og:title" content="{{ name }}">
     <meta property="og:description" content="{{ site.description }}">
     <meta property="og:image" content="https://github.com/{{ site.github_username }}.png?size=600">
-    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5faf8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1238" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="https://github.com/{{ site.github_username }}.png?size=64">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
     <script>document.documentElement.classList.add('js')</script>
   </head>
@@ -33,7 +34,7 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="topbar wrap">
-      <span class="path">~/{{ site.github_username }}/<b>README.md</b></span>
+      <span class="path"><svg class="mark" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2 6.5 10h3L5 17h4l-5 7h16l-5-7h4l-4.5-7h3z"/><path d="M12 24v3"/></svg>~/{{ site.github_username }}/<b>README.md</b></span>
       <a class="source" href="https://github.com/{{ site.github_username }}/{{ site.github_username }}">View source</a>
     </header>
 
@@ -46,6 +47,7 @@
           <div class="intro-body">{{ intro }}</div>
         </div>
         <div class="photo">
+          <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="duotone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".067 .79"/><feFuncG type="table" tableValues=".137 .945"/><feFuncB type="table" tableValues=".47 .867"/></feComponentTransfer></filter></svg>
           <img src="https://github.com/{{ site.github_username }}.png?size=640" alt="Photo of {{ name }}" width="320" height="320">
         </div>
       </section>
@@ -61,7 +63,12 @@
         {%- assign kind = '' -%}
         {%- if title_lc contains 'reach' or title_lc contains 'contact' -%}{%- assign kind = 'contact' -%}
         {%- elsif items >= 7 -%}{%- assign kind = 'wide' -%}{%- endif %}
+        {%- assign art_path = '/assets/art/' | append: id | append: '.svg' -%}
+        {%- assign art = site.static_files | where: 'path', art_path | first %}
       <section class="card {{ kind }}" id="{{ id }}" aria-labelledby="{{ id }}-title">
+        {%- if art %}
+        <div class="art"><img src="{{ art_path | relative_url }}" alt="" width="480" height="400" loading="lazy"></div>
+        {%- endif %}
         <h2 id="{{ id }}-title">{{ title }}</h2>
         <div class="card-body">{{ body }}</div>
       </section>

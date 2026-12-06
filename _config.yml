@@ -1,0 +1,25 @@
+# GitHub Pages site built from README.md (the same file shown on github.com/crtr0).
+# jekyll-readme-index serves README.md as the home page; no front matter is needed.
+title: Carter Rabasa
+description: Builder, developer relations leader, community organizer and angel investor based in Seattle.
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-readme-index
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - .github
+  - Gemfile
+  - Gemfile.lock
+  - vendor

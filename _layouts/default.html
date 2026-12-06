@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <style>
+      body {
+        font-family: Consolas, Monaco, monospace;
+        line-height: 1.5;
+        padding: 16px;
+        margin: 16px;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+      }
+      @media only screen and (min-width: 1032px) {
+        body {
+          width: 1000px;
+          margin: 16px auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    {{ content }}
+  </body>
+</html>

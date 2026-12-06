@@ -41,7 +41,7 @@ I've been organizing communities my entire adult life, everything from kickball 
 - Have run the [SeattleJS](https://seattlejs.com) meetup on and off since 2012.
 - Started a co-working space for developers (now closed).
 - Helped organize the first [Sports Hack Day](https://www.geekwire.com/2013/sports-hack-day-diary-lessons-learned-journalist-hackathon/) in Seattle.
-- Organize the annual CascadiaJS conference (our [2025 event](https://cascadiajs.com) is coming up!).
+- Organize the annual CascadiaJS conference (our [2027 event](https://cascadiajs.com) is June 7–8 at the Seattle Convention Center!).
 
 
 ## Writing

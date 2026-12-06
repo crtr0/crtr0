@@ -13,19 +13,20 @@
 <link rel="canonical" href="https://web.archive.org/web/20240719183454/https://www.datastax.com/blog/datastax-acquires-langflow-to-accelerate-generative-ai-app-development">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root {
-  --bg: #f7f7f5; --dot: #d9d9d4; --card: #fff; --edge: #e6e6e1;
-  --ink: #15161a; --ink-2: #3f4149; --muted: #8a8c94; --accent: #3355ff;
-  --display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
-  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #f5faf8; --dot: #d6e8df; --card: #fff; --edge: #dce9e3;
+  --ink: #112378; --ink-2: #3a4470; --muted: #6b7596; --accent: #1cc47b; --accent-ink: #0d8a55;
+  --display: "Bitter", Georgia, serif;
+  --label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0e0f12; --dot: #23252c; --card: #16181d; --edge: #262931;
-    --ink: #eef0f4; --ink-2: #c0c3cb; --muted: #7c808a; --accent: #8ea2ff; }
+  :root { --bg: #0b1238; --dot: #1b2557; --card: #111a48; --edge: #222d63;
+    --ink: #eef3ff; --ink-2: #c3cae6; --muted: #8590bd; --accent: #2ad98c; --accent-ink: #2ad98c; }
 }
 * { box-sizing: border-box; }
 body {
@@ -36,19 +37,22 @@ body {
 .topbar { display: flex; justify-content: space-between; gap: 16px; padding-block: 22px 18px;
   font: 13px var(--mono); color: var(--muted); }
 .topbar b { color: var(--ink); font-weight: 500; }
+.mark { width: 18px; height: 21px; flex: none; margin-right: 10px; vertical-align: -5px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+::selection { background: var(--accent); color: #112378; }
 .topbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .topbar a { flex: none; }
 a { color: var(--ink); text-decoration: none;
-  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1.5px no-repeat,
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat,
               linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat;
   transition: background-size .35s cubic-bezier(.2,.8,.2,1), color .2s; }
-a:hover { color: var(--accent); background-size: 100% 1.5px, 100% 1px; }
+a:hover { color: var(--accent-ink); background-size: 100% 2px, 100% 1px; }
 .topbar a { color: var(--muted); background: none; }
-.topbar a:hover { color: var(--accent); }
-article { background: var(--card); border: 1px solid var(--edge); border-radius: 22px;
-  padding: clamp(22px, 5vw, 56px); box-shadow: 0 1px 2px rgba(20,20,30,.04), 0 8px 24px -12px rgba(20,20,30,.12); }
-.meta { margin: 0 0 14px; font: 13px var(--mono); color: var(--muted); }
-h1 { margin: 0; font: 700 clamp(32px, 5.4vw, 50px)/1.05 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.topbar a:hover { color: var(--accent-ink); }
+article { background: var(--card); border: 1px solid var(--edge); border-radius: 18px;
+  padding: clamp(22px, 5vw, 56px); box-shadow: 0 1px 2px rgba(17,35,120,.04), 0 10px 28px -14px rgba(17,35,120,.16); }
+.meta { margin: 0 0 14px; font: 600 15px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.meta::before { content: "## "; font: 500 12px var(--mono); letter-spacing: 0; color: var(--accent); }
+h1 { margin: 0; font: 600 clamp(32px, 5.4vw, 50px)/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 .byline { margin: 18px 0 0; color: var(--ink-2); font-size: 15px; }
 .note { margin: 22px 0 0; padding: 12px 16px; border: 1px dashed var(--edge); border-radius: 12px;
   font-size: 14px; color: var(--muted); }
@@ -56,7 +60,7 @@ h1 { margin: 0; font: 700 clamp(32px, 5.4vw, 50px)/1.05 var(--display); letter-s
 .hero img, .shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--edge); }
 .content { max-width: 68ch; }
 .content p, .content li { color: var(--ink-2); }
-.content h2 { margin: 2em 0 .5em; font: 650 clamp(22px, 3vw, 28px)/1.2 var(--display); letter-spacing: -.015em; color: var(--ink); }
+.content h2 { margin: 2em 0 .5em; font: 600 clamp(22px, 3vw, 28px)/1.25 var(--display); letter-spacing: -.01em; color: var(--ink); }
 .content ol, .content ul { padding-left: 1.3em; }
 .content li { margin: .3em 0; }
 .content li::marker { color: var(--accent); font-family: var(--mono); font-size: .9em; }
@@ -72,7 +76,7 @@ footer a { color: var(--muted); }
 </head>
 <body>
 <header class="topbar wrap">
-  <span>~/crtr0/writing/<b>datastax-acquires-langflow.html</b></span>
+  <span><svg class="mark" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2 6.5 10h3L5 17h4l-5 7h16l-5-7h4l-4.5-7h3z"/><path d="M12 24v3"/></svg>~/crtr0/writing/<b>datastax-acquires-langflow.html</b></span>
   <a href="/">← carter.rabasa.com</a>
 </header>
 <main class="wrap">

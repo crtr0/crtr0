@@ -8,6 +8,7 @@ on:
       - README.md
       - _config.yml
       - _layouts/**
+      - assets/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 

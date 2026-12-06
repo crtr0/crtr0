@@ -2,6 +2,7 @@
 # jekyll-readme-index serves README.md as the home page; no front matter is needed.
 title: Carter Rabasa
 description: Builder, developer relations leader, community organizer and angel investor based in Seattle.
+github_username: crtr0
 
 markdown: kramdown
 kramdown:

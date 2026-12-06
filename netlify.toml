@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify is used only for deploy previews of pull requests and branches.
+# Production stays on GitHub Pages at https://carter.rabasa.com.
+[build]
+  command = "bundle exec jekyll build"
+  publish = "_site"
+  environment = { RUBY_VERSION = "3.3.6", LANG = "C.UTF-8", LC_ALL = "C.UTF-8" }

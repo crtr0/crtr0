@@ -1,28 +1,78 @@
+{%- comment -%}
+  README.md is the only source of content. This layout slices the rendered
+  README at each <h2>: the <h1> plus the first <h2> section ("tl;dr") become
+  the intro card, and every later <h2> becomes a card in a bento grid.
+  Cards with long lists span two columns; a section whose title mentions
+  "reach" or "contact" renders its links as buttons.
+{%- endcomment -%}
+{%- assign parts = content | split: '<h2' -%}
+{%- assign h1_text = parts[0] | split: '</h1>' | first | split: '>' | last | strip -%}
+{%- assign name = h1_text | split: ' (' | first -%}
+{%- if h1_text contains '(' -%}{%- assign pronouns = h1_text | split: '(' | last | remove: ')' -%}{%- endif -%}
+{%- assign intro = parts[1] | split: '</h2>' | last -%}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ site.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ name }}</title>
     <meta name="description" content="{{ site.description }}">
-    <style>
-      body {
-        font-family: Consolas, Monaco, monospace;
-        line-height: 1.5;
-        padding: 16px;
-        margin: 16px;
-        border: 1px solid #aaa;
-        border-radius: 6px;
-      }
-      @media only screen and (min-width: 1032px) {
-        body {
-          width: 1000px;
-          margin: 16px auto;
-        }
-      }
-    </style>
+    <meta property="og:title" content="{{ name }}">
+    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:image" content="https://github.com/{{ site.github_username }}.png?size=600">
+    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="https://github.com/{{ site.github_username }}.png?size=64">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    <script>document.documentElement.classList.add('js')</script>
   </head>
   <body>
-    {{ content }}
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar wrap">
+      <span class="path">~/{{ site.github_username }}/<b>README.md</b></span>
+      <a class="source" href="https://github.com/{{ site.github_username }}/{{ site.github_username }}">View source</a>
+    </header>
+
+    <main id="main" class="wrap grid">
+      <section class="card intro" aria-label="About {{ name }}">
+        <div class="intro-text">
+          <p class="prompt" aria-hidden="true"><span class="sigil">$</span> <span class="typed">cat README.md</span><span class="caret"></span></p>
+          <h1>{{ name }}</h1>
+          {%- if pronouns %}<p class="pronouns">{{ pronouns }}</p>{% endif %}
+          <div class="intro-body">{{ intro }}</div>
+        </div>
+        <div class="photo">
+          <img src="https://github.com/{{ site.github_username }}.png?size=640" alt="Photo of {{ name }}" width="320" height="320">
+        </div>
+      </section>
+
+      {%- for part in parts offset: 2 -%}
+        {%- assign pieces = part | split: '</h2>' -%}
+        {%- assign head = pieces | first -%}
+        {%- assign id = head | split: '"' | slice: 1 | first -%}
+        {%- assign title = head | split: '">' | last -%}
+        {%- assign body = pieces[1] -%}
+        {%- assign items = body | split: '<li>' | size | minus: 1 -%}
+        {%- assign title_lc = title | downcase -%}
+        {%- assign kind = '' -%}
+        {%- if title_lc contains 'reach' or title_lc contains 'contact' -%}{%- assign kind = 'contact' -%}
+        {%- elsif items >= 7 -%}{%- assign kind = 'wide' -%}{%- endif %}
+      <section class="card {{ kind }}" id="{{ id }}" aria-labelledby="{{ id }}-title">
+        <h2 id="{{ id }}-title">{{ title }}</h2>
+        <div class="card-body">{{ body }}</div>
+      </section>
+      {%- endfor %}
+    </main>
+
+    <footer class="footer wrap">
+      <span>Generated from <a href="https://github.com/{{ site.github_username }}/{{ site.github_username }}/blob/main/README.md">README.md</a> · {{ site.time | date: "%b %Y" }}</span>
+      <span class="eof" aria-hidden="true">EOF</span>
+    </footer>
+
+    <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
   </body>
 </html>

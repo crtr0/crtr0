@@ -1,0 +1,13 @@
+---
+layout: article
+title: Blog archive
+---
+<article class="card">
+  <p class="meta">Posts from my personal blog, 2012–2017</p>
+  <h1>Archive</h1>
+  <ul class="archive">
+    {%- for post in site.posts %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</article>

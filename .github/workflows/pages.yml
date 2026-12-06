@@ -1,4 +1,4 @@
-# Rebuilds and deploys the GitHub Pages site whenever README.md (or the site template) changes on main.
+# Rebuilds and deploys the GitHub Pages site whenever README.md, a post or the site template changes on main.
 name: Deploy site
 
 on:
@@ -8,6 +8,11 @@ on:
       - README.md
       - _config.yml
       - _layouts/**
+      - assets/**
+      - _posts/**
+      - archive/**
+      - images/**
+      - writing/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 

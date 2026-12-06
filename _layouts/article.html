@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }} · {{ site.title }}</title>
+    <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 }}">
+    <meta name="author" content="{{ site.title }}">
+    <meta property="og:title" content="{{ page.title }}">
+    {%- if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+    <link rel="icon" href="https://github.com/{{ site.github_username }}.png?size=64">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/post.css' | relative_url }}">
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <span>~/{{ site.github_username }}{{ page.url | remove: 'index.html' }}</span>
+      <a href="{{ '/' | relative_url }}">← carter.rabasa.com</a>
+    </header>
+    <main class="wrap">
+      {{ content }}
+    </main>
+    <footer class="footer wrap">
+      <a href="{{ '/archive/' | relative_url }}">All posts</a>
+      <span class="eof">EOF</span>
+    </footer>
+  </body>
+</html>

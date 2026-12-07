@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+# Everyone, search engines and AI agents included, is welcome to crawl this site.
+User-agent: *
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml

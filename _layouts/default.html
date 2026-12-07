@@ -11,6 +11,8 @@
 {%- assign name = h1_text | split: ' (' | first -%}
 {%- if h1_text contains '(' -%}{%- assign pronouns = h1_text | split: '(' | last | remove: ')' -%}{%- endif -%}
 {%- assign intro = parts[1] | split: '</h2>' | last -%}
+{%- capture gh %}https://github.com/{{ site.github_username }}{% endcapture -%}
+{%- assign same_as = gh | split: ' ' -%}
 <!doctype html>
 <html lang="en">
   <head>
@@ -37,6 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    {% feed_meta %}
     <script>document.documentElement.classList.add('js')</script>
   </head>
   <body>
@@ -71,7 +74,18 @@
         {%- assign title_lc = title | downcase -%}
         {%- assign kind = '' -%}
         {%- if title_lc contains 'reach' or title_lc contains 'contact' -%}{%- assign kind = 'contact' -%}
-        {%- elsif items >= 7 -%}{%- assign kind = 'wide' -%}{%- endif %}
+        {%- elsif items >= 7 -%}{%- assign kind = 'wide' -%}{%- endif -%}
+        {%- comment %} Structured data comes from the README too: profile links from the contact section, current role from the first career item. {% endcomment -%}
+        {%- if kind == 'contact' -%}
+          {%- assign hrefs = body | split: 'href="' -%}
+          {%- for h in hrefs offset: 1 -%}{%- assign u = h | split: '"' | first -%}{%- assign same_as = same_as | push: u -%}{%- endfor -%}
+        {%- endif -%}
+        {%- if id == 'recent-career' -%}
+          {%- assign first_role = body | split: '<li>' | slice: 1 | first | split: '</li>' | first -%}
+          {%- assign job_title = first_role | strip_html | split: ' at ' | first | strip -%}
+          {%- assign employer = first_role | strip_html | split: ' at ' | last | strip -%}
+          {%- assign employer_url = first_role | split: 'href="' | slice: 1 | first | split: '"' | first -%}
+        {%- endif %}
         {%- assign art_path = '/assets/art/' | append: id | append: '.svg' -%}
         {%- assign art = site.static_files | where: 'path', art_path | first %}
       <section class="card {{ kind }}" id="{{ id }}" aria-labelledby="{{ id }}-title">
@@ -90,5 +104,27 @@
     </footer>
 
     <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "{{ site.url }}/",
+      "dateModified": "{{ site.time | date_to_xmlschema }}",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": {{ name | jsonify }},
+        "url": "{{ site.url }}/",
+        "image": "https://github.com/{{ site.github_username }}.png?size=600",
+        "description": {{ site.description | jsonify }},
+        {%- if job_title %}
+        "jobTitle": {{ job_title | jsonify }},
+        "worksFor": { "@type": "Organization", "name": {{ employer | jsonify }}{% if employer_url %}, "url": {{ employer_url | jsonify }}{% endif %} },
+        {%- endif %}
+        "address": { "@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US" },
+        "sameAs": {{ same_as | uniq | jsonify }}
+      }
+    }
+    </script>
   </body>
 </html>

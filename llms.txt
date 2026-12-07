@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+This site is generated from a single Markdown file, my GitHub profile README. The raw Markdown is the most complete, machine-friendly version of everything on the home page: career, community work, writing, talks, podcasts, angel investments, software and businesses.
+
+## Profile
+
+- [README (Markdown)]({{ site.url }}/README.md): Full profile in Markdown; the source of truth for the home page
+- [Home page]({{ site.url }}/): The same content as HTML
+- [GitHub profile](https://github.com/{{ site.github_username }}): Where the README also appears
+
+## Writing on this site
+
+- [DataStax Acquires Langflow to Accelerate Generative AI Development]({{ site.url }}/writing/datastax-acquires-langflow.html): Republished from the DataStax blog (April 2024)
+{%- for post in site.posts %}
+- [{{ post.title }}]({{ site.url }}{{ post.url }}): Blog post, {{ post.date | date: "%B %Y" }}
+{%- endfor %}
+
+## Optional
+
+- [Blog archive]({{ site.url }}/archive/): Index of posts from my personal blog, 2012–2017
+- [RSS feed]({{ site.url }}/rss.xml): Feed of blog posts
+- [Sitemap]({{ site.url }}/sitemap.xml): Every page on the site

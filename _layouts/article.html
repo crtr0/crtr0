@@ -27,6 +27,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ '/assets/post.css' | relative_url }}">
+    {% feed_meta %}
+    {%- if page.url == '/404.html' %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
+    {%- if page.date %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ desc | jsonify }},
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "url": "{{ site.url }}{{ page.url }}",
+      "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+      "image": "{{ site.url }}/assets/og.png",
+      {%- if page.tags.size > 0 %}
+      "keywords": {{ page.tags | jsonify }},
+      {%- endif %}
+      "author": { "@type": "Person", "@id": "{{ site.url }}/#person", "name": {{ site.title | jsonify }}, "url": "{{ site.url }}/" }
+    }
+    </script>
+    {%- endif %}
   </head>
   <body>
     <header class="topbar wrap">

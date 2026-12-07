@@ -14,6 +14,7 @@ plugins:
   - jekyll-optional-front-matter
   - jekyll-relative-links
   - jekyll-feed
+  - jekyll-sitemap
 
 # Same address as the old blog's feed
 feed:
